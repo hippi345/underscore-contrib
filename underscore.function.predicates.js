@@ -43,8 +43,8 @@ _.mixin({
   isNegative: function(x) { return x < 0; },
   isValidDate: function(x) { return _.isDate(x) && !_.isNaN(x.getTime()); },
 
-  // A numeric is a variable that contains a numeric value, regardless its type
-  // It can be a String containing a numeric value, exponential notation, or a Number object
+  // A numeric value is a scalar number, a numeric string, or a Number object—not
+  // arrays or other values that only parse as numbers via JS coercion (see tests).
   // See here for more discussion: http://stackoverflow.com/questions/18082/validate-numbers-in-javascript-isnumeric/1830844#1830844
   isNumeric: function(n) {
     // A one-element array stringifies to its element, so parseFloat([1])

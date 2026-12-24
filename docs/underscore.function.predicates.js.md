@@ -207,13 +207,24 @@ _.isNegative(5);
 
 **Signature:** `_.isNumeric(value:Any)`
 
-A numeric is something that contains a numeric value, regardless of its type. It
-can be a string containing a numeric value, exponential notation, a `Number`
-object, etc.
+Checks whether the value is numeric. For the purposes of this function, a numeric
+value is a scalar number, a string containing a number (including exponential
+notation), or a `Number` object.
+
+Values that are only numeric under JavaScript's type coercion are **not**
+considered numeric. Arrays, plain objects, and other non-scalar values are
+rejected—even when `parseFloat` and `isFinite` would accept them (for example a
+one-element array such as `[1]`).
 
 ```javascript
 _.isNumeric("14");
 // => true
+
+_.isNumeric(3.14);
+// => true
+
+_.isNumeric([1]);
+// => false
 
 _.isNumeric("fourteen");
 // => false
